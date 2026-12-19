@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Pesan Masuk | RAHMI.dev</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="portfolio-body">
+    <main class="site-main">
+        <section class="section-block">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">INBOX.</span>
+                    <h1 class="section-title">Riwayat Pesan Masuk</h1>
+                    <span class="section-rule"></span>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <a href="/#kontak" class="btn btn-secondary">&larr; Kembali ke Kontak</a>
+                </div>
+
+                <div th:if="${#lists.isEmpty(messages)}" class="about-panel">
+                    <p>Belum ada pesan masuk.</p>
+                </div>
+
+                <div class="cards-grid" th:if="${!#lists.isEmpty(messages)}">
+                    <article class="feature-card feature-card--cyan" th:each="msg : ${messages}">
+                        <div class="feature-meta-top">
+                            <span class="feature-tag" th:text="${msg.email}">email@contoh.com</span>
+                            <span class="feature-code"
+                                  th:text="${msg.createdAt != null ? #temporals.format(msg.createdAt, 'dd-MM-yyyy HH:mm') : 'Baru saja'}">
+                                18-12-2026 21:45
+                            </span>
+                        </div>
+                        <h2 class="feature-title" th:text="${msg.subject != null and !#strings.isEmpty(msg.subject) ? msg.subject : 'Tanpa Subjek'}">Subjek</h2>
+                        <p class="feature-desc"><strong>Dari:</strong> <span th:text="${msg.name}">Nama</span></p>
+                        <p class="feature-desc" th:text="${msg.message}">Isi pesan</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

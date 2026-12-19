@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${profile != null and profile.name != null ? profile.name + ' | Software Engineer' : 'RAHMI SYAFITRI | Software Engineer'}">
+        RAHMI SYAFITRI | Software Engineer
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="portfolio-body">
+    <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-beam beam-top-left"></div>
+        <div class="ambient-beam beam-mid-right"></div>
+        <div class="ambient-beam beam-bottom-center"></div>
+        <div class="grid-overlay"></div>
+
+        <span class="bubble bubble-xs bubble-pos-1 anim-drift-a"></span>
+        <span class="bubble bubble-sm bubble-pos-2 anim-drift-b"></span>
+        <span class="bubble bubble-md bubble-pos-3 anim-drift-c"></span>
+        <span class="bubble bubble-lg bubble-pos-4 anim-drift-a"></span>
+        <span class="bubble bubble-sm bubble-pos-5 anim-drift-d"></span>
+        <span class="bubble bubble-xl bubble-pos-6 anim-drift-b"></span>
+        <span class="bubble bubble-xs bubble-pos-7 anim-drift-c"></span>
+        <span class="bubble bubble-md bubble-pos-8 anim-drift-d"></span>
+        <span class="bubble bubble-lg bubble-pos-9 anim-drift-b"></span>
+        <span class="bubble bubble-sm bubble-pos-10 anim-drift-a"></span>
+        <span class="bubble bubble-md bubble-pos-11 anim-drift-c"></span>
+        <span class="bubble bubble-xs bubble-pos-12 anim-drift-d"></span>
+    </div>
+
+    <header class="site-header">
+        <div class="nav-bubbles" aria-hidden="true">
+            <span class="nav-bubble nb-1"></span>
+            <span class="nav-bubble nb-2"></span>
+            <span class="nav-bubble nb-3"></span>
+            <span class="nav-bubble nb-4"></span>
+            <span class="nav-bubble nb-5"></span>
+            <span class="nav-bubble nb-6"></span>
+        </div>
+
+        <div class="container header-inner">
+            <a href="#top" class="brand-logo" aria-label="Beranda RAHMI.dev">
+                <span class="brand-indicator"></span>
+                <span class="brand-text">RAHMI.dev</span>
+                <span class="brand-badge">TRPL</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navigasi Utama">
+                <ul class="nav-list">
+                    <li><a href="#tentang" class="nav-link">About</a></li>
+                    <li><a href="#pendidikan" class="nav-link">Education</a></li>
+                    <li><a href="#keahlian" class="nav-link">Skills</a></li>
+                    <li><a href="#proyek" class="nav-link">Projects</a></li>
+                    <li><a href="#kontak" class="nav-link nav-link--cta">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top" class="site-main">
+        <section id="profil" class="hero-section">
+            <div class="container hero-layout">
+                <div class="hero-content">
+                    <div class="hero-chip">
+                        <span class="chip-dot"></span>
+                        <span class="chip-label">Software Engineer &bull; Teknologi Rekayasa Perangkat Lunak</span>
+                    </div>
+
+                    <h1 class="hero-title"
+                        th:text="${profile != null and profile.name != null ? 'Halo, saya ' + profile.name : 'Halo, saya RAHMI SYAFITRI'}">
+                        Halo, saya RAHMI SYAFITRI
+                    </h1>
+
+                    <p class="hero-subtitle"
+                       th:text="${profile != null and profile.tagline != null ? profile.tagline : 'Membangun aplikasi web, layanan backend, dan antarmuka yang bersih, terstruktur, serta nyaman digunakan.'}">
+                        Membangun aplikasi web, layanan backend, dan antarmuka yang bersih, terstruktur, serta nyaman digunakan.
+                    </p>
+
+                    <div class="hero-metadata">
+                        <div class="meta-item">
+                            <span class="meta-key">NIM</span>
+                            <span class="meta-val" th:text="${profile != null and profile.nim != null ? profile.nim : '202515045'}">202515045</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-key">DOMISILI</span>
+                            <span class="meta-val" th:text="${profile != null and profile.location != null ? profile.location : 'Indonesia'}">Indonesia</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-key">STACK</span>
+                            <span class="meta-val meta-val--mono">Spring Boot &bull; REST &bull; SQL</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-cta-group">
+                        <a href="#proyek" class="btn btn-primary">
+                            <span>Jelajahi Proyek</span>
+                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="#pendidikan" class="btn btn-secondary">Riwayat Pendidikan</a>
+                        <a href="#kontak" class="btn btn-ghost">Kontak</a>
+                    </div>
+                </div>
+
+                <aside class="hero-aside" aria-label="Foto Profil dan Status Sistem">
+                    <div class="profile-card">
+                        <div class="profile-avatar-ring">
+                            <img th:src="@{/images/foto.jpg.jpeg}"
+                                 alt="Foto Profil RAHMI SYAFITRI"
+                                 class="profile-image"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="profile-avatar-placeholder" aria-hidden="true">R</div>
+                        </div>
+
+                        <div class="profile-identity">
+                            <strong class="profile-name"
+                                    th:text="${profile != null and profile.name != null ? profile.name : 'RAHMI SYAFITRI'}">
+                                RAHMI SYAFITRI
+                            </strong>
+                            <span class="profile-role"
+                                  th:text="${profile != null and profile.role != null ? profile.role : 'Software Engineer'}">
+                                Software Engineer
+                            </span>
+                        </div>
+
+                        <div class="profile-badges">
+                            <span class="mini-badge">Java &amp; Spring</span>
+                            <span class="mini-badge">UI/UX &amp; Web</span>
+                        </div>
+                    </div>
+
+                    <div class="console-card">
+                        <div class="console-topbar">
+                            <div class="console-lights">
+                                <span class="light light--red"></span>
+                                <span class="light light--amber"></span>
+                                <span class="light light--green"></span>
+                            </div>
+                            <span class="console-path">~/rahmi-portofolio</span>
+                        </div>
+                        <div class="console-screen">
+                            <div class="console-row">
+                                <span class="console-ps">$</span>
+                                <span class="console-cmd">service --status</span>
+                                <span class="console-ok">ONLINE :8080</span>
+                            </div>
+                            <div class="console-row">
+                                <span class="console-ps">$</span>
+                                <span class="console-cmd">build --mode</span>
+                                <span class="console-info">ACTIVE<span class="console-cursor">_</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="tentang" class="section-block about-section">
+            <div class="container">
+                <div class="section-heading section-heading--centered">
+                    <h2 class="heading-gradient">ABOUT ME</h2>
+                    <p class="heading-caption">A little introduction about myself</p>
+                </div>
+
+                <div class="about-panel">
+                    <div class="about-panel-header">
+                        <span class="about-marker" aria-hidden="true">&diams;</span>
+                        <h3 class="about-greeting"
+                            th:text="${'Hello, I am ' + (profile != null and profile.name != null ? profile.name : 'RAHMI SYAFITRI') + '!'}">
+                            Hello, I am RAHMI SYAFITRI!
+                        </h3>
+                    </div>
+
+                    <div class="about-narrative">
+                        <p th:text="${profile != null and profile.bio != null ? profile.bio : 'Saya adalah mahasiswa Teknologi Rekayasa Perangkat Lunak yang memiliki minat besar dalam pengembangan perangkat lunak, arsitektur aplikasi, dan perancangan antarmuka web modern.'}">
+                            Saya adalah mahasiswa Teknologi Rekayasa Perangkat Lunak yang memiliki minat besar dalam pengembangan perangkat lunak, arsitektur aplikasi, dan perancangan antarmuka web modern.
+                        </p>
+                        <p>
+                            Saya senang mempelajari teknologi baru, menyusun alur data yang rapi, serta mengasah kemampuan teknis dan kolaborasi melalui proyek perkuliahan, eksplorasi mandiri, dan kegiatan organisasi.
+                        </p>
+                    </div>
+
+                    <div class="about-divider"></div>
+
+                    <dl class="about-specs-grid">
+                        <div class="spec-box">
+                            <dt class="spec-label">FULL NAME</dt>
+                            <dd class="spec-value" th:text="${profile != null and profile.name != null ? profile.name : 'RAHMI SYAFITRI'}">RAHMI SYAFITRI</dd>
+                        </div>
+                        <div class="spec-box">
+                            <dt class="spec-label">STUDENT ID</dt>
+                            <dd class="spec-value" th:text="${profile != null and profile.nim != null ? profile.nim : '202515045'}">202515045</dd>
+                        </div>
+                        <div class="spec-box">
+                            <dt class="spec-label">STUDY PROGRAM</dt>
+                            <dd class="spec-value" th:text="${profile != null and profile.program != null ? profile.program : 'Teknologi Rekayasa Perangkat Lunak'}">Teknologi Rekayasa Perangkat Lunak</dd>
+                        </div>
+                        <div class="spec-box">
+                            <dt class="spec-label">INTEREST</dt>
+                            <dd class="spec-value" th:text="${profile != null and profile.role != null ? profile.role : 'Software Development &amp; UI/UX'}">Software Development &amp; UI/UX</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section id="pendidikan" class="section-block education-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">02.</span>
+                    <h2 class="section-title">Riwayat Pendidikan</h2>
+                    <span class="section-rule"></span>
+                </div>
+
+                <div class="edu-grid">
+                    <article class="edu-box edu-box--active edu-motion-a">
+                        <div class="edu-top">
+                            <span class="edu-level">Perguruan Tinggi &bull; TRPL</span>
+                            <span class="edu-year">2025 &ndash; Sekarang</span>
+                        </div>
+                        <h3 class="edu-school">POLITEKNIK KELAPA SAWIT CITRA WIDYA EDUKASI</h3>
+                        <p class="edu-desc">Teknologi Rekayasa Perangkat Lunak &bull; Fokus Pengembangan Aplikasi, Database, Jaringan Komputer, dan UI/UX.</p>
+                    </article>
+
+                    <article class="edu-box edu-motion-b">
+                        <div class="edu-top">
+                            <span class="edu-level">SMA </span>
+                            <span class="edu-year">2022 &ndash; 2025</span>
+                        </div>
+                        <h3 class="edu-school">[SMK NEGERI 2 LUBUK BASUNG]</h3>
+                        <p class="edu-desc">Pendidikan Sekolah Menengah Kejuruan, kerja tim.</p>
+                        <p class="edu-desc">Teknik Jaringan Komputer dan Telekomunikasi.</p>
+                    </article>
+
+                    <article class="edu-box edu-motion-a">
+                        <div class="edu-top">
+                            <span class="edu-level">SMP </span>
+                            <span class="edu-year">2019 &ndash; 2022</span>
+                        </div>
+                        <h3 class="edu-school">[SMP NEGERI 7 LUBUK BASUNG]</h3>
+                        <p class="edu-desc">Pendidikan Sekolah Menengah Pertama dan pembiasaan belajar terstruktur.</p>
+                    </article>
+
+                    <article class="edu-box edu-motion-b">
+                        <div class="edu-top">
+                            <span class="edu-level">SD </span>
+                            <span class="edu-year">2013 &ndash; 2019</span>
+                        </div>
+                        <h3 class="edu-school">[SD NEGERI 24 SUNGAI JARIANG]</h3>
+                        <p class="edu-desc">Pendidikan dasar enam tahun dengan fondasi literasi dan numerasi.</p>
+                    </article>
+
+                    <article class="edu-box edu-motion-a">
+                        <div class="edu-top">
+                            <span class="edu-level">TK </span>
+                            <span class="edu-year">2011 &ndash; 2013</span>
+                        </div>
+                        <h3 class="edu-school">[TK NURUL AMAL]</h3>
+                        <p class="edu-desc">Tahap awal pendidikan formal, interaksi sosial pertama dan pengenalan dasar.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="keahlian" class="section-block skills-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">03.</span>
+                    <h2 class="section-title">Keahlian Teknis</h2>
+                    <span class="section-rule"></span>
+                </div>
+
+                <div class="skills-grid-5" th:if="${skills != null and !#lists.isEmpty(skills)}">
+                    <article class="skill-tile"
+                             th:each="skill, st : ${skills}"
+                             th:classappend="${st.index % 3 == 1 ? ' skill-tile--violet' : (st.index % 3 == 2 ? ' skill-tile--emerald' : ' skill-tile--cyan')}">
+                        <div class="skill-head">
+                            <span class="feature-tag" th:text="${skill.category != null ? skill.category : 'Core Stack'}">Core Stack</span>
+                            <span class="skill-level">Menengah</span>
+                        </div>
+                        <h3 class="feature-title" th:text="${skill.name}">Java &amp; Spring Boot</h3>
+                        <div class="skill-bar"><span class="skill-fill w-80"></span></div>
+                    </article>
+                </div>
+
+                <div class="skills-grid-5" th:if="${skills == null or #lists.isEmpty(skills)}">
+                    <article class="skill-tile skill-tile--cyan">
+                        <div class="skill-head"><span class="feature-tag">Backend</span><span class="skill-level">20% &bull; Dasar</span></div>
+                        <h3 class="feature-title">Java &amp; Spring Boot</h3>
+                        <div class="skill-bar"><span class="skill-fill w-85"></span></div>
+                    </article>
+                    <article class="skill-tile skill-tile--violet">
+                        <div class="skill-head"><span class="feature-tag">Backend</span><span class="skill-level">20% &bull; Dasar</span></div>
+                        <h3 class="feature-title">REST API &amp; JSON</h3>
+                        <div class="skill-bar"><span class="skill-fill w-80"></span></div>
+                    </article>
+                    <article class="skill-tile skill-tile--emerald">
+                        <div class="skill-head"><span class="feature-tag">Database</span><span class="skill-level">45% &bull; Menengah</span></div>
+                        <h3 class="feature-title">SQL &amp; Relational DB</h3>
+                        <div class="skill-bar"><span class="skill-fill w-80"></span></div>
+                    </article>
+                    <article class="skill-tile skill-tile--cyan">
+                        <div class="skill-head"><span class="feature-tag">Frontend</span><span class="skill-level">45% &bull; Menengah</span></div>
+                        <h3 class="feature-title">HTML5, CSS3 &amp; Thymeleaf</h3>
+                        <div class="skill-bar"><span class="skill-fill w-85"></span></div>
+                    </article>
+                    <article class="skill-tile skill-tile--violet">
+                        <div class="skill-head"><span class="feature-tag">Tools</span><span class="skill-level">45% &bull; Menengah</span></div>
+                        <h3 class="feature-title">Git &amp; GitHub</h3>
+                        <div class="skill-bar"><span class="skill-fill w-75"></span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyek" class="section-block projects-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">04.</span>
+                    <h2 class="section-title">Proyek Pilihan</h2>
+                    <span class="section-rule"></span>
+                </div>
+
+                <div class="cards-grid">
+                    <article class="feature-card feature-card--cyan">
+                        <div class="feature-meta-top">
+                            <span class="feature-tag">Java &bull; Spring Boot &bull; Thymeleaf &bull; CSS3</span>
+                            <span class="feature-code">PRJ-1</span>
+                        </div>
+                        <h3 class="feature-title">Portofolio Software Engineer (Spring Boot)</h3>
+                        <p class="feature-desc">Aplikasi web portofolio responsif dengan profil, riwayat pendidikan, keahlian teknis, daftar proyek, dan formulir kontak di port 8080.</p>
+                        <a class="feature-link" href="https://github.com/rahmi-dev" target="_blank" rel="noopener noreferrer">
+                            
+                        </a>
+                    </article>
+
+                    <article class="feature-card feature-card--violet">
+                        <div class="feature-meta-top">
+                            <span class="feature-tag">Java &bull; OOP &bull; File I/O (.txt)</span>
+                            <span class="feature-code">PRJ-2</span>
+                        </div>
+                        <h3 class="feature-title">Sistem Toko Buku (AplikasiBuku)</h3>
+                        <p class="feature-desc">Sistem manajemen inventaris buku berbasis CRUD dengan penyimpanan persisten ke berkas teks untuk kebutuhan akademik kelompok.</p>
+                        <a class="feature-link" href="https://github.com/rahmi-dev" target="_blank" rel="noopener noreferrer">
+                            
+                        </a>
+                    </article>
+
+                    <article class="feature-card feature-card--emerald">
+                        <div class="feature-meta-top">
+                            <span class="feature-tag">Figma &bull; UI/UX Design &bull; Usability Testing</span>
+                            <span class="feature-code">PRJ-3</span>
+                        </div>
+                        <h3 class="feature-title">Sawit Lestari Edu</h3>
+                        <p class="feature-desc">Perancangan wireframe, antarmuka pengguna, prototipe interaktif, dan pengujian kegunaan untuk aplikasi edukasi perkebunan kelapa sawit.</p>
+                        <a class="feature-link" href="https://github.com/rahmi-dev" target="_blank" rel="noopener noreferrer">
+                            
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak" class="section-block contact-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-index">05.</span>
+                    <h2 class="section-title">Kontak</h2>
+                    <span class="section-rule"></span>
+                </div>
+
+                <div class="contact-layout">
+                    <aside class="contact-info-card">
+                        <span class="contact-badge">Direct Contact</span>
+                        <h3 class="contact-info-title">Informasi Kontak &amp; Profil</h3>
+                        <p class="contact-info-sub">
+                            Terbuka untuk diskusi proyek perangkat lunak, kolaborasi akademik, dan tugas kuliah TRPL.
+                        </p>
+
+                        <ul class="contact-detail-list">
+                            <li class="contact-detail-item">
+                                <span class="detail-label">Nama</span>
+                                <span class="detail-value" th:text="${profile != null and profile.name != null ? profile.name : 'RAHMI SYAFITRI'}">RAHMI SYAFITRI</span>
+                            </li>
+                            <li class="contact-detail-item">
+                                <span class="detail-label">NIM &amp; Prodi</span>
+                                <span class="detail-value">202515045 &bull; TRPL</span>
+                            </li>
+                            <li class="contact-detail-item">
+                                <span class="detail-label">Email</span>
+                                <a href="mailto:rahmi.syafitri@example.com" class="detail-link">rahmi.syafitri@example.com</a>
+                            </li>
+                            <li class="contact-detail-item">
+                                <span class="detail-label">GitHub</span>
+                                <a href="https://github.com/rahmi-dev" target="_blank" rel="noopener noreferrer" class="detail-link">
+                                    https://github.com/rahmi-dev
+                                </a>
+                            </li>
+                            <li class="contact-detail-item">
+                                <span class="detail-label">Domisili</span>
+                                <span class="detail-value" th:text="${profile != null and profile.location != null ? profile.location : 'Indonesia'}">Indonesia</span>
+                            </li>
+                        </ul>
+                    </aside>
+
+                    <div class="contact-form-column">
+                        <p class="contact-description">Kirim pesan langsung melalui formulir di bawah ini.</p>
+
+                        <div th:if="${successMessage != null}" class="feedback-banner feedback-banner--success" th:text="${successMessage}">
+                            Pesan berhasil dikirim. Terima kasih telah menghubungi RAHMI!
+                        </div>
+
+                        <form class="contact-panel" th:action="@{/contact}" method="post">
+                            <div class="form-row">
+                                <label for="contact-name" class="form-label">Nama</label>
+                                <input id="contact-name" type="text" name="name" class="form-control"
+                                       th:value="${contactForm != null ? contactForm.name : ''}"
+                                       placeholder="Nama lengkap Anda" required>
+                            </div>
+
+                            <div class="form-row">
+                                <label for="contact-email" class="form-label">Email</label>
+                                <input id="contact-email" type="email" name="email" class="form-control"
+                                       th:value="${contactForm != null ? contactForm.email : ''}"
+                                       placeholder="nama@email.com" required>
+                            </div>
+
+                            <div class="form-row">
+                                <label for="contact-subject" class="form-label">Subjek</label>
+                                <input id="contact-subject" type="text" name="subject" class="form-control"
+                                       placeholder="Subjek pesan">
+                            </div>
+
+                            <div class="form-row">
+                                <label for="contact-message" class="form-label">Pesan</label>
+                                <textarea id="contact-message" rows="5" name="message" class="form-control"
+                                          th:text="${contactForm != null ? contactForm.message : ''}"
+                                          placeholder="Tulis pesan Anda..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <span>Kirim Pesan</span>
+                                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span class="footer-copy">&copy; 2026 RAHMI.dev &bull; Built with Spring Boot &amp; Thymeleaf</span>
+            <span class="footer-status">status: 200 OK</span>
+        </div>
+    </footer>
+</body>
+</html>
